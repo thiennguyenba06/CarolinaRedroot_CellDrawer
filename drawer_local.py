@@ -49,44 +49,9 @@ def render_box():
         width = float(exif.get('Exif.Photo.PixelXDimension'))
         height = float(exif.get('Exif.Photo.PixelYDimension'))
 
-
-
-    # meta_success = False
-    # max_retries = 10
-    # for attempt in range(max_retries):
-    #     try:
-    #         if not os.path.exists(img_path):
-    #             raise FileNotFoundError(f"File not found on drive yet: {img_path}")
-                
-    #         with pyexiv2.Image(img_path) as meta:
-    #             xmp = meta.read_xmp()
-    #             exif = meta.read_exif()
-                
-    #             pitch = np.radians(float(xmp.get('Xmp.drone-dji.GimbalPitchDegree', 0)))
-    #             altitude = float(xmp.get('Xmp.drone-dji.RelativeAltitude', 10)) + 1
-    #             width = float(exif.get('Exif.Photo.PixelXDimension'))
-    #             height = float(exif.get('Exif.Photo.PixelYDimension'))
-    #             meta_success = True
-    #             break # Exit loop if successful
-    #     except (RuntimeError, FileNotFoundError, Exception) as e:
-    #         print(f"Attempt {attempt + 1} failed for {img_name}: {e}")
-    #         time.sleep(1.5) # Wait for Drive to sync the file bits
-            
-    # if not meta_success:
-    #     return f"Error: Could not read metadata for {img_name} after {max_retries} attempts.", 500
-
     # Read image 
     img = cv2.imread('/app/annotated_images/' + img_name)
-    # img = None
-    # for attempt in range(max_retries):
-    #     img = cv2.imread(img_path)
-    #     if img is not None:
-    #         break
-    #     print(f"Image bits not ready for {img_name}, retrying...")
-    #     time.sleep(2) # Give Drive more time to stream the actual pixel data
 
-    # if img is None:
-    #     return f"Image data empty for {img_name} after retries", 404
     
     # Calculate the 4 corners of cell on image
     top_left = inversed_georef(local_x - SIDE_LENGTH / 2, local_y + SIDE_LENGTH / 2, altitude, pitch, width, height)

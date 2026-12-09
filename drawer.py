@@ -11,8 +11,8 @@ SENSOR_FOV_VERTICAL = np.radians(55.072)
 SENSOR_FOV_HORIZONTAL = np.radians(69.72)
 SIDE_LENGTH = 1
 
-IMG_FOLDER_ID = "14si2OAqbEPs0iRJf2RiXhCEZzee8f3Uu"
-ANNOTATED_IMG_FOLDER_ID = "1jgVc4-6nfvCi7RMvkbYIy089Xci0nuGb"
+IMG_FOLDER_ID = "1fjTsTNsfvZyNdvDWE0Hw3GMhKn00sKl6"
+ANNOTATED_IMG_FOLDER_ID = "1Yu6ZyxBnzpm-ADUR_kSuhJF2xNJElf6B"
 CREDENTIALS_FILE = 'credentials.json'
 SCOPES = ['https://www.googleapis.com/auth/drive.readonly']
 
@@ -65,6 +65,7 @@ def render_box():
     img_name = request.args.get('img')
     local_x = float(request.args.get('x')) 
     local_y = float(request.args.get('y'))
+    
 
 
     # fetch from drive to extract metadata

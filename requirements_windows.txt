@@ -1,0 +1,4 @@
+flask 
+numpy 
+opencv-python-headless 
+pyexiv2
